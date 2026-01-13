@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpieza y Cuidado de Aulas - Unidad Educativa San Camilo</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-padding-top: 120px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: slideDown 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        nav {
+            background: #1e3a5f;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #38ef7d;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover {
+            color: #38ef7d;
+            background: rgba(56, 239, 125, 0.1);
+        }
+        
+        nav a:hover::after {
+            width: 80%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        section h2 {
+            color: #11998e;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #38ef7d;
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        section h2::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .intro {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #00897b;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card h3 {
+            color: #00695c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            text-align: center;
+            padding: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .image-placeholder:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fff9c4 0%, #ffeb3b 100%);
+            border-left: 5px solid #f57f17;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(245, 127, 23, 0.2);
+        }
+        
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .list-styled {
+            margin: 1rem 0 1rem 2rem;
+        }
+        
+        .list-styled li {
+            margin: 0.5rem 0;
+            padding-left: 0.5rem;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        
+        .list-styled li:hover {
+            transform: translateX(5px);
+        }
+        
+        .list-styled li::marker {
+            color: #11998e;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #1e3a5f 0%, #11998e 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.5);
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-box::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 5px solid #c70039;
+        }
+        
+        .tip-box strong {
+            font-size: 1.1rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        section {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .quote-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 6px solid #667eea;
+            font-style: italic;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            position: relative;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            color: rgba(102, 126, 234, 0.3);
+            font-family: Georgia, serif;
+        }
+        
+        .info-banner {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-weight: bold;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: slideIn 1s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .checklist {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .checklist li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: linear-gradient(90deg, rgba(17, 153, 142, 0.1) 0%, transparent 100%);
+            border-left: 4px solid #11998e;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            color: #11998e;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .checklist li:hover {
+            background: linear-gradient(90deg, rgba(17, 153, 142, 0.2) 0%, transparent 100%);
+            transform: translateX(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+    
+    <header id="inicio">
+        <h1>Limpieza y Cuidado de las Aulas y Ambientes de la Unidad Educativa "San Camilo"</h1>
+        <p>Una Mirada Integral desde la Salud, la Ciencia y la Educación Ciudadana</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#inicio">Introducción</a></li>
+            <li><a href="#salud">Salud</a></li>
+            <li><a href="#ciencia">Ciencia</a></li>
+            <li><a href="#ciudadania">Ciudadanía</a></li>
+            <li><a href="#practicas">Prácticas</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="intro" id="intro">
+            <h2>¿Por qué es importante?</h2>
+            <p>Los espacios educativos limpios y bien cuidados no solo son esenciales para la salud física de estudiantes y docentes, sino que también constituyen un elemento fundamental en el proceso de aprendizaje. Un ambiente ordenado, higiénico y agradable favorece la concentración, reduce el ausentismo escolar por enfermedades y transmite valores de responsabilidad y respeto por los espacios compartidos. (Morante Luis, 2026)</p>
+            <p style="margin-top: 1rem;">Este proyecto aborda la limpieza y el cuidado de las aulas desde tres perspectivas complementarias: la salud pública, el conocimiento científico y la formación ciudadana, reconociendo que estos aspectos están profundamente interrelacionados. (Morante Luis, 2026)</p>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <div style="display: inline-block; background: white; padding: 1rem 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <strong style="color: #11998e; font-size: 1.2rem;">🎯 Objetivo:</strong>
+                    <p style="margin-top: 0.5rem; color: #333;">Crear ambientes educativos saludables, seguros y propicios para el aprendizaje integral</p>
+                </div>
+            </div>
+            
+            <div class="info-banner" style="margin-top: 2rem;">
+                📚 Este proyecto es una iniciativa de la Unidad Educativa "San Camilo" para promover la salud y el bienestar estudiantil
+            </div>
+        </div>
+        
+        <section id="salud">
+            <div class="section-icon">🏥</div>
+            <h2>Perspectiva de Salud</h2>
+            
+            <div class="image-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=800'); background-size: cover;">
+                🏥 Salud y Bienestar en el Aula
+            </div>
+            
+            <h3>Impacto en la Salud Física</h3>
+            <p>La limpieza adecuada de las aulas tiene un impacto directo en la salud de toda la comunidad educativa. Los espacios educativos son ambientes donde conviven diariamente muchas personas, lo que facilita la transmisión de enfermedades si no se mantienen protocolos de higiene apropiados. (Morante Luis, 2026)</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Prevención de Enfermedades</h3>
+                    <p>Un aula limpia reduce significativamente la transmisión de virus y bacterias que causan resfriados, gripe, gastroenteritis y otras infecciones comunes. La limpieza regular de superficies de contacto frecuente como escritorios, pomos de puertas y interruptores es fundamental. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Calidad del Aire</h3>
+                    <p>La ventilación adecuada y la limpieza del polvo mejoran la calidad del aire interior, lo cual es especialmente importante para estudiantes con asma, alergias o sensibilidades respiratorias. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Salud Mental</h3>
+                    <p>Los ambientes limpios y ordenados reducen el estrés, mejoran el estado de ánimo y promueven una sensación de bienestar general que favorece el aprendizaje y las relaciones interpersonales. (Morante Luis, 2026)</p>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <strong>Dato importante:</strong> Según estudios de salud pública, las escuelas con protocolos de limpieza rigurosos reportan hasta un 20% menos de ausentismo por enfermedades respiratorias e infecciosas. (Morante Luis, 2026)
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">de gérmenes eliminados con lavado adecuado</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">20%</span>
+                    <span class="stat-label">menos ausentismo escolar</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">3x</span>
+                    <span class="stat-label">ventilar el aula diariamente</span>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ciencia">
+            <div class="section-icon">🔬</div>
+            <h2>Perspectiva Científica</h2>
+            
+            <div class="image-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800'); background-size: cover;">
+                🔬 La Ciencia detrás de la Limpieza
+            </div>
+            
+            <h3>Fundamentos Microbiológicos</h3>
+            <p>Desde el punto de vista científico, comprender los principios que sustentan las prácticas de limpieza e higiene nos permite implementar estrategias más efectivas y eficientes. (Morante Luis, 2026)</p>
+            
+            <h3>Microorganismos en el Ambiente Escolar</h3>
+            <p>Las aulas albergan una gran diversidad de microorganismos. Si bien la mayoría son inofensivos, algunos pueden causar enfermedades. Los patógenos más comunes en ambientes escolares incluyen: (Morante Luis, 2026)</p>
+            
+            <ul class="list-styled">
+                <li><strong>Virus:</strong> Influenza, rinovirus (resfriado común), norovirus</li>
+                <li><strong>Bacterias:</strong> Staphylococcus aureus, Escherichia coli, Streptococcus</li>
+                <li><strong>Hongos:</strong> Mohos que pueden crecer en ambientes húmedos</li>
+            </ul>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Métodos de Limpieza</h3>
+                    <p>La limpieza física remueve la suciedad y muchos microorganismos. La desinfección, por su parte, elimina o inactiva patógenos específicos. Ambos procesos son complementarios y deben aplicarse según el tipo de superficie y el nivel de riesgo. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Productos y Químicos</h3>
+                    <p>Es importante conocer los diferentes tipos de productos de limpieza: detergentes, desinfectantes, y sanitizantes. Cada uno tiene una función específica y debe usarse de manera apropiada para ser efectivo y seguro. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Tiempos de Contacto</h3>
+                    <p>Los desinfectantes necesitan un tiempo mínimo de contacto con las superficies para ser efectivos. Este concepto científico es crucial para garantizar la desinfección adecuada. (Morante Luis, 2026)</p>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <strong>Principio científico clave:</strong> La higiene de manos es la medida más efectiva para prevenir la transmisión de enfermedades, eliminando hasta el 99.9% de microorganismos cuando se realiza correctamente con agua y jabón durante al menos 20 segundos. (Morante Luis, 2026)
+            </div>
+        </section>
+        
+        <section id="ciudadania">
+            <div class="section-icon">👥</div>
+            <h2>Perspectiva de Educación Ciudadana</h2>
+            
+            <div class="image-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800'); background-size: cover;">
+                👥 Responsabilidad Compartida y Valores Cívicos
+            </div>
+            
+            <h3>El Aula como Espacio Común</h3>
+            <p>Más allá de la salud y la ciencia, el cuidado de las aulas representa una oportunidad invaluable para formar ciudadanos responsables, respetuosos y comprometidos con el bien común. (Morante Luis, 2026)</p>
+            
+            <h3>Valores que se Fortalecen</h3>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Responsabilidad</h3>
+                    <p>Cada estudiante y docente aprende que es responsable del cuidado del espacio que comparte. Esto incluye mantener limpio su propio espacio de trabajo, desechar correctamente la basura y reportar problemas de mantenimiento. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Respeto</h3>
+                    <p>Cuidar el aula es una forma de respeto hacia los demás usuarios del espacio, hacia el personal de limpieza, y hacia los recursos de la institución educativa. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Solidaridad</h3>
+                    <p>Trabajar juntos para mantener el aula limpia fomenta el espíritu de colaboración y la comprensión de que el bienestar colectivo depende del esfuerzo de todos. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Sostenibilidad</h3>
+                    <p>Las prácticas de limpieza conscientes incluyen el uso responsable de recursos, el reciclaje y la reducción de residuos, contribuyendo a la educación ambiental. (Morante Luis, 2026)</p>
+                </div>
+            </div>
+            
+            <h3>Formación de Hábitos Duraderos</h3>
+            <p>Los hábitos de limpieza e higiene que se desarrollan en el ambiente escolar trascienden las paredes del aula. Los estudiantes llevan estas prácticas a sus hogares, comunidades y futuros lugares de trabajo, multiplicando el impacto positivo de esta educación. (Morante Luis, 2026)</p>
+            
+            <div class="highlight-box">
+                <strong>Reflexión ciudadana:</strong> Un aula limpia no es solo el resultado del trabajo del personal de limpieza, sino el reflejo de una comunidad educativa que valora el respeto mutuo y el compromiso con espacios compartidos de calidad. (Morante Luis, 2026)
+            </div>
+        </section>
+        
+        <section id="practicas">
+            <div class="section-icon">✅</div>
+            <h2>Prácticas Recomendadas</h2>
+            
+            <div class="image-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800'); background-size: cover;">
+                ✅ Implementación Práctica y Efectiva
+            </div>
+            
+            <h3>Rutinas Diarias de Limpieza</h3>
+            
+            <div class="tip-box">
+                <strong>💡 Consejo práctico:</strong> Establecer una rutina de limpieza de 5 minutos al inicio y final de cada jornada escolar puede marcar una gran diferencia en la higiene del aula. (Morante Luis, 2026)
+            </div>
+            
+            <ul class="checklist">
+                <li>Ventilación del aula al inicio y durante el día (mínimo 3 veces al día durante 10-15 minutos)</li>
+                <li>Limpieza de pizarras y superficies de escritura después de cada uso</li>
+                <li>Organización de materiales y eliminación de objetos innecesarios</li>
+                <li>Uso de recipientes de basura con bolsas y vaciado regular</li>
+                <li>Higiene de manos antes y después de comer, y al entrar al aula</li>
+            </ul>
+            
+            <h3>Limpieza Profunda Periódica</h3>
+            
+            <ul class="list-styled">
+                <li>Desinfección de escritorios, sillas y superficies de alto contacto</li>
+                <li>Limpieza de ventanas, cortinas y persianas</li>
+                <li>Aspirado o barrido y trapeado de pisos</li>
+                <li>Limpieza de estanterías, armarios y áreas de almacenamiento</li>
+                <li>Revisión y limpieza de sistemas de ventilación</li>
+            </ul>
+            
+            <h3>Organización Estudiantil</h3>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Equipos de Limpieza Rotativos</h3>
+                    <p>Organizar grupos de estudiantes que se turnen para realizar tareas específicas de mantenimiento del aula, promoviendo la responsabilidad compartida. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Monitores de Limpieza</h3>
+                    <p>Designar estudiantes responsables de supervisar y coordinar las actividades de limpieza, desarrollando habilidades de liderazgo. (Morante Luis, 2026)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Campañas de Concientización</h3>
+                    <p>Realizar proyectos estudiantiles que promuevan la importancia de la limpieza mediante carteles, presentaciones y actividades educativas. (Morante Luis, 2026)</p>
+                </div>
+            </div>
+            
+            <h3>Materiales y Recursos Necesarios</h3>
+            
+            <ul class="list-styled">
+                <li>Productos de limpieza apropiados y seguros para uso escolar</li>
+                <li>Equipos de protección cuando sea necesario (guantes, mascarillas)</li>
+                <li>Recipientes para reciclaje y separación de residuos</li>
+                <li>Paños, escobas, trapeadores y otros implementos básicos</li>
+                <li>Dispensadores de jabón y gel antibacterial</li>
+                <li>Señalización y carteles informativos</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <strong>Recomendación importante:</strong> Establecer un protocolo claro y visible que todos los miembros de la comunidad educativa conozcan y puedan seguir fácilmente. La consistencia en las prácticas es clave para el éxito del programa. (Morante Luis, 2026)
+            </div>
+            
+            <h3>Beneficios Comprobados de un Aula Limpia</h3>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-number">↑40%</span>
+                    <span class="stat-label">Mejor concentración estudiantil</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">↓30%</span>
+                    <span class="stat-label">Reducción de alergias</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">↑25%</span>
+                    <span class="stat-label">Satisfacción docente</span>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Conclusión: Una Visión Integral</h2>
+            <p>La limpieza y el cuidado de las aulas no es una tarea aislada, sino un componente esencial de una educación de calidad. Al integrar las perspectivas de salud, ciencia y ciudadanía, creamos ambientes de aprendizaje que no solo son físicamente seguros y saludables, sino que también forman el carácter y los valores de las futuras generaciones. (Morante Luis, 2026)</p>
+            
+            <p style="margin-top: 1rem;">Un aula limpia es más que un espacio libre de suciedad; es un testimonio del respeto mutuo, del compromiso con el bien común y de la comprensión de que nuestra salud individual está íntimamente conectada con la salud de nuestra comunidad. Es un laboratorio donde se practican los principios científicos y se cultivan los valores ciudadanos que formarán adultos responsables y conscientes. (Morante Luis, 2026)</p>
+            
+            <p style="margin-top: 1rem;">La implementación exitosa de programas de limpieza y cuidado de aulas requiere la participación activa de toda la comunidad educativa: directivos que provean los recursos necesarios, docentes que modelen las conductas deseadas, estudiantes que asuman su responsabilidad, y personal de limpieza que es reconocido y valorado como parte fundamental del equipo educativo. (Morante Luis, 2026)</p>
+            
+            <div class="quote-box" style="margin-top: 2rem;">
+                "La limpieza no es un acto, sino un hábito que se cultiva día a día en cada rincón de nuestra institución educativa."
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#inicio" class="btn"><span>⬆️ Volver al Inicio</span></a>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div style="margin-bottom: 1.5rem;">
+            <span style="font-size: 2rem; display: inline-block; animation: floating 3s ease-in-out infinite;">🧹✨🌱</span>
+        </div>
+        <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">&copy; 2026 Proyecto de Limpieza y Cuidado de Aulas</p>
+        <p style="font-size: 1rem;">Educación para la Salud, la Ciencia y la Ciudadanía (Morante Luis, 2026)</p>
+        <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">✨ Un aula limpia es el primer paso hacia una educación de calidad ✨</p>
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.3);">
+            <p style="font-size: 0.85rem; opacity: 0.7;">Unidad Educativa "San Camilo" - Comprometidos con la excelencia educativa</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Asegurar que la página inicie desde el principio
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 10);
+        });
+        
+        // Si hay un hash en la URL al cargar, esperar y luego hacer scroll
+        if (window.location.hash) {
+            window.addEventListener('load', function() {
+                const hash = window.location.hash;
+                window.location.hash = '';
+                setTimeout(function() {
+                    window.location.hash = hash;
+                }, 100);
+            });
+        }
+        
+        // Indicador de progreso de scroll
+        window.addEventListener('scroll', function() {
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const backToTop = document.getElementById('backToTop');
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollIndicator.style.width = scrolled + '%';
+            
+            // Mostrar botón de volver arriba
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        
+        // Efecto parallax suave en las imágenes
+        window.addEventListener('scroll', function() {
+            const images = document.querySelectorAll('.image-placeholder');
+            images.forEach(img => {
+                img.style.backgroundPosition = 'center';
+            });
+        });
+    </script>
+</body>
+</html>
